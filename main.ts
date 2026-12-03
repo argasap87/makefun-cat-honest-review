@@ -18,9 +18,13 @@ const LINE =
   "Gone 8 hours a day for my salmon, yet still zero nap maintenance. Acceptable slave, 3 stars.";
 
 // Gate guard: the competition accepts a single line of 1-120 chars.
-// Reject anything outside that range instead of writing a bad entry.
+// Reject anything outside that range, or anything that is not exactly
+// one line, instead of writing a bad entry.
 if (LINE.length < 1 || LINE.length > 120) {
   throw new Error(`Entry line must be 1-120 chars, got ${LINE.length}`);
+}
+if (LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error("Entry line must be exactly one line (no line breaks)");
 }
 
 mkdirSync("/output", { recursive: true });
